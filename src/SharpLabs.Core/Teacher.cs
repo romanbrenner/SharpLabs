@@ -9,9 +9,9 @@ public enum QuestionRule
 
 public sealed class Teacher
 {
-    private readonly QuestionRule rule;
-    private readonly Subject subjectA;
-    private readonly Subject subjectB;
+    public QuestionRule Rule { get; }
+    public Subject SubjectA { get; }
+    public Subject SubjectB { get; }
 
     public Teacher(QuestionRule rule, Subject subjectA = Subject.Calculus,
         Subject subjectB = Subject.LinearAlgebra)
@@ -25,9 +25,9 @@ public sealed class Teacher
         if (rule == QuestionRule.ExclusiveOr && subjectA == subjectB)
             throw new ArgumentException("Предметы A и Б должны различаться.");
 
-        this.rule = rule;
-        this.subjectA = subjectA;
-        this.subjectB = subjectB;
+        Rule = rule;
+        SubjectA = subjectA;
+        SubjectB = subjectB;
     }
 
     public static Teacher CreateRandom(Random random)
@@ -44,11 +44,11 @@ public sealed class Teacher
 
     public bool WillAsk(IReadOnlyList<bool> yesterday, Random random)
     {
-        return rule switch
+        return Rule switch
         {
             QuestionRule.Random => random.Next(2) == 0,
-            QuestionRule.Copy => yesterday[(int)subjectA],
-            QuestionRule.ExclusiveOr => yesterday[(int)subjectA] ^ yesterday[(int)subjectB],
+            QuestionRule.Copy => yesterday[(int)SubjectA],
+            QuestionRule.ExclusiveOr => yesterday[(int)SubjectA] ^ yesterday[(int)SubjectB],
             _ => throw new InvalidOperationException("Неизвестное правило.")
         };
     }

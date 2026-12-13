@@ -16,16 +16,24 @@ public sealed class DaySimulation : IDaySimulation
     private bool expelled;
 
     public DaySimulation(ITeacherService teachers, IStudentHistoryStore history,
-        ISkipStrategy strategy, SimulationSettings settings)
+        ISkipStrategy strategy, SimulationSettings settings, DayResult? previousDay = null)
     {
         settings.Validate();
         this.teachers = teachers;
         this.history = history;
         this.strategy = strategy;
         this.settings = settings;
+        if (previousDay != null)
+        {
+            day = previousDay.Day;
+            pleasure = previousDay.TotalPleasure;
+            expelled = previousDay.IsExpelled;
+        }
     }
 
-    public DayResult NextDay()
+    public DayResult NextDay() => NextDay(out _, out _);
+
+    public DayResult NextDay(out bool[] attendance, out IReadOnlyList<bool> asked)
     {
         if (expelled)
             throw new InvalidOperationException("После отчисления продолжать обучение нельзя.");
@@ -35,8 +43,8 @@ public sealed class DaySimulation : IDaySimulation
         if (decision is null || decision.Length != Subjects.Names.Count)
             throw new InvalidOperationException("Стратегия должна вернуть решение для каждого предмета.");
 
-        bool[] attendance = decision.ToArray();
-        IReadOnlyList<bool> asked = teachers.AskToday();
+        attendance = decision.ToArray();
+        asked = teachers.AskToday();
         if (asked.Count != Subjects.Names.Count)
             throw new InvalidOperationException("Необходимы результаты опросов по всем предметам.");
 
