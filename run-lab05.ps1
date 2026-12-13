@@ -1,7 +1,8 @@
 param(
     [ValidateRange(1, 2147483647)]
     [int]$Days,
-    [switch]$NoBuild
+    [switch]$NoBuild,
+    [string]$NatsUrl
 )
 
 $ErrorActionPreference = 'Stop'
@@ -29,9 +30,17 @@ try {
         if ($listeners.Port -contains ([uri]$url).Port) { throw "Port already in use for $url" }
     }
 
-    Start-LabServer 'Lab05.History' $config.HistoryUrl @()
+    $lab = 'Lab05'
+    $queueArgs = @()
+    if ($NatsUrl) {
+        $lab = 'Lab06'
+        $queueArgs = @('--NatsUrl', $NatsUrl)
+    }
+
+    Start-LabServer "$lab.History" $config.HistoryUrl $queueArgs
     foreach ($teacher in $teachers) {
-        Start-LabServer 'Lab05.Teacher' $teacher.Value @('--Subject', $teacher.Name, '--HistoryUrl', $config.HistoryUrl)
+        $options = @('--Subject', $teacher.Name, '--HistoryUrl', $config.HistoryUrl) + $queueArgs
+        Start-LabServer "$lab.Teacher" $teacher.Value $options
     }
 
     $deadline = [DateTime]::UtcNow.AddSeconds(30)
@@ -53,6 +62,7 @@ try {
 
     $studentArgs = @()
     if ($Days) { $studentArgs = @('--days', $Days) }
+    if ($NatsUrl) { $studentArgs += '--wait-history' }
     dotnet src/Lab05.Student/bin/Release/net10.0/Lab05.Student.dll @studentArgs
     if ($LASTEXITCODE -ne 0) { throw 'Student failed.' }
 }

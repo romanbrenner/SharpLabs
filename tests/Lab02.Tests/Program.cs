@@ -320,7 +320,7 @@ sealed class FixedStrategy(Func<int, IReadOnlyStudentHistory, bool[]> decide) : 
 sealed class ScriptedTeachers(params bool[][] results) : ITeacherService
 {
     private int index;
-    public IReadOnlyList<bool> AskToday() => results[index++];
+    public IReadOnlyList<bool> AskToday(IReadOnlyList<bool> attendance) => results[index++];
 }
 
 sealed class ManualClock : IDayClock

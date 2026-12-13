@@ -44,7 +44,7 @@ public sealed class DaySimulation : IDaySimulation
             throw new InvalidOperationException("Стратегия должна вернуть решение для каждого предмета.");
 
         attendance = decision.ToArray();
-        asked = teachers.AskToday();
+        asked = teachers.AskToday(Array.AsReadOnly(attendance));
         if (asked.Count != Subjects.Names.Count)
             throw new InvalidOperationException("Необходимы результаты опросов по всем предметам.");
 
