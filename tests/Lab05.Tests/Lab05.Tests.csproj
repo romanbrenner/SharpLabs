@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.0" />
+    <PackageReference Include="NUnit" Version="4.3.2" />
+    <PackageReference Include="NUnit.Analyzers" Version="4.7.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="5.0.0" />
+    <Using Include="NUnit.Framework" />
+    <ProjectReference Include="../../src/Lab05.History/Lab05.History.csproj" />
+    <ProjectReference Include="../../src/Lab05.Teacher/Lab05.Teacher.csproj" />
+    <ProjectReference Include="../../src/Lab05.Student/Lab05.Student.csproj" />
+  </ItemGroup>
+</Project>
