@@ -23,14 +23,14 @@ public sealed class HttpTeachers : ITeacherService
         }
     }
 
-    public IReadOnlyList<bool> AskToday()
+    public IReadOnlyList<bool> AskToday(IReadOnlyList<bool> attendance)
     {
         int nextDay = day + 1;
         var asked = new bool[addresses.Length];
-        // Преподаватель проводит опрос даже в случае прогула. Решение студента ему не передаётся.
+        // Запрашиваем все предметы, включая пропущенные пары.
         for (int i = 0; i < addresses.Length; i++)
         {
-            var url = new Uri(addresses[i], $"/lessons/{Semester}/{nextDay}/{(Subject)i}");
+            var url = new Uri(addresses[i], $"/lessons/{Semester}/{nextDay}/{(Subject)i}?attended={attendance[i]}");
             using var request = new HttpRequestMessage(HttpMethod.Post, url);
             try
             {

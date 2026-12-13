@@ -2,7 +2,7 @@ namespace SharpLabs.Core;
 
 public interface ITeacherService
 {
-    IReadOnlyList<bool> AskToday();
+    IReadOnlyList<bool> AskToday(IReadOnlyList<bool> attendance);
 }
 
 public sealed class TeacherService : ITeacherService
@@ -27,7 +27,7 @@ public sealed class TeacherService : ITeacherService
         this.yesterday = yesterday?.ToArray() ?? new bool[Subjects.Names.Count];
     }
 
-    public IReadOnlyList<bool> AskToday()
+    public IReadOnlyList<bool> AskToday(IReadOnlyList<bool> attendance)
     {
         bool[] today = new bool[Subjects.Names.Count];
         for (int subject = 0; subject < today.Length; subject++)
